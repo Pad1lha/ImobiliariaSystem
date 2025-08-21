@@ -1,0 +1,32 @@
+@startuml
+entity "Imovel" {
+  * id : INTEGER <<PK>>
+  --
+  endereco : TEXT
+  tipo : TEXT
+  area : REAL
+  valor_aluguel : REAL
+  disponivel : BOOLEAN
+}
+
+entity "Cliente" {
+  * id : INTEGER <<PK>>
+  --
+  nome : TEXT
+  cpf : TEXT <<UNIQUE>>
+  telefone : TEXT
+}
+
+entity "Contrato" {
+  * id : INTEGER <<PK>>
+  --
+  id_imovel : INTEGER <<FK>>
+  id_cliente : INTEGER <<FK>>
+  valor : REAL
+  data_inicio : TEXT
+  data_fim : TEXT
+}
+
+Imovel ||--o{ Contrato
+Cliente ||--o{ Contrato
+@enduml
